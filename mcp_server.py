@@ -1044,3 +1044,29 @@ if __name__ == "__main__":
     # Start server
     server = MCPServer()
     server.start()
+
+def main():
+    """Main entry point for the MCP server"""
+    import sys
+    import argparse
+    
+    parser = argparse.ArgumentParser(description="OpenAI MCP Server")
+    parser.add_argument("--host", default="127.0.0.1", help="Host to bind to")
+    parser.add_argument("--port", type=int, default=8000, help="Port to bind to")
+    parser.add_argument("--dev", action="store_true", help="Enable development mode")
+    
+    args = parser.parse_args()
+    
+    # Create and start server
+    server = MCPServer()
+    
+    # Run with uvicorn
+    uvicorn.run(
+        server.app,
+        host=args.host,
+        port=args.port,
+        log_level="info" if not args.dev else "debug"
+    )
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_openai-mcp"
+version = "0.1.0"
+description = "OpenAI Code Assistant Model Context Protocol (MCP) Server"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Claude Code Team", email = "noreply@example.com"}
+]
+license = "MIT"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: User Interfaces",
+]
+dependencies = [
+    "openai>=1.0.0",
+    "anthropic>=0.8.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "requests>=2.0.0",
+    "fastmcp>=0.4.1",
+    "typer>=0.9.0",
+    "rich>=10.0.0",
+    "prompt_toolkit>=3.0.0",
+    "tiktoken>=0.3.0",
+    "tokenizers>=0.13.0",
+    "regex>=2022.0.0",
+    "GitPython>=3.1.0",
+    "pygments>=2.15.0",
+    "tqdm>=4.65.0",
+    "concurrent-log-handler>=0.9.0",
+    "torch>=2.0.0",
+    "numpy>=1.20.0",
+    "sentence-transformers>=2.2.0",
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "prometheus_client",
+    "jinja2"
+]
+
+[project.scripts]
+openai-mcp = "simple_stdio_server:main"
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/openai-mcp"
+Repository = "https://github.com/iflow-mcp/openai-mcp"
+
+[tool.setuptools]
+py-modules = ["mcp_server", "stdio_server", "simple_stdio_server", "cli", "claude"]
